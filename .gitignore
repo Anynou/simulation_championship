@@ -1,4 +1,7 @@
 simulacion_liga_env/*
-Data/*
+data/*
 notebooks/*
 .DS_Store
+*.py
+*.ipynb
+*.txt
