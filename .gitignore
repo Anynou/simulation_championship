@@ -5,3 +5,4 @@ notebooks/*
 *.py
 *.ipynb
 *.txt
+__pycache__/
