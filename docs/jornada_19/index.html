@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simulación Monte Carlo de la clasificación final de la Championship 2026.">
+  <title>Championship 2026 · Simulación de la clasificación</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b1220; --panel:#111c2f; --line:#26344a; --text:#f1f5f9; --muted:#a7b3c5; --gold:#f6bd4b; --teal:#39c6c8; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 50% -20%, #1a3150 0, var(--bg) 58%); color:var(--text); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(1180px, calc(100% - 36px)); margin:0 auto; padding:58px 0 42px; }
+    .eyebrow { color:var(--teal); font-size:.78rem; font-weight:750; letter-spacing:.16em; text-transform:uppercase; }
+    h1 { max-width:900px; margin:9px 0 10px; font-size:clamp(2rem,5vw,3.8rem); line-height:1.04; letter-spacing:-.045em; }
+    .intro { max-width:760px; color:var(--muted); font-size:1.05rem; }
+    .card { margin-top:28px; padding:clamp(16px,3vw,30px); border:1px solid var(--line); border-radius:18px; background:rgba(17,28,47,.88); box-shadow:0 18px 50px #0003; }
+    .chart { display:block; width:100%; height:auto; border-radius:10px; }
+    h2 { margin:0 0 6px; font-size:1.45rem; }
+    .sub { margin:0 0 18px; color:var(--muted); font-size:.92rem; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; white-space:nowrap; font-variant-numeric:tabular-nums; }
+    th,td { padding:11px 13px; border-bottom:1px solid var(--line); text-align:right; }
+    thead th { position:sticky; top:0; background:#1b2b43; color:#dce7f5; font-size:.78rem; letter-spacing:.03em; }
+    tbody tr:nth-child(even) { background:#ffffff06; }
+    tbody th { text-align:left; font-weight:600; }
+    tbody tr:last-child th,tbody tr:last-child td { border-bottom:0; }
+    .position { color:var(--muted); }
+    .strong { color:var(--gold); font-weight:750; }
+    .method { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; }
+    .method p { margin:0; color:var(--muted); font-size:.93rem; }
+    .method strong { color:var(--text); }
+    footer { padding:22px 4px 0; color:var(--muted); font-size:.82rem; text-align:center; }
+    a { color:var(--teal); }
+    @media(max-width:600px) { main { width:calc(100% - 22px); padding-top:34px; } th,td { padding:9px 10px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">Simulación estadística · Temporada 2026</div>
+      <h1>¿Cómo puede acabar la Championship?</h1>
+      <p class="intro">Proyección probabilística de la clasificación final a partir de la tabla actual y los datos goleadores de las últimas temporadas. El rango muestra la incertidumbre entre simulaciones, no una posición garantizada.</p>
+    </header>
+    <section class="card" aria-labelledby="chart-title">
+      <h2 id="chart-title">Puntos finales esperados</h2>
+      <p class="sub">Media de 10.000 temporadas simuladas · clasificación tras 19 partidos por club · barras de error: percentiles 10–90</p>
+      <img class="chart" src="championship_points_mean.png" alt="Proyección de puntos y posiciones para los 24 equipos de la Championship">
+    </section>
+
+    <section class="card" aria-labelledby="matchday-title">
+      <h2 id="matchday-title">La próxima jornada · Jornada 20</h2>
+      <p class="sub">xG estimados y probabilidades de victoria local, empate y victoria visitante para el 08/12/2026–09/12/2026, calculadas con 50.000 simulaciones por partido. La suma de probabilidades por partido es 100%; no se muestran marcadores.</p>
+      <img class="chart" src="next_matchday_predictions.png" alt="Pronósticos simulados de los 12 partidos de la jornada 20">
+    </section>
+    <section class="card" aria-labelledby="table-title">
+      <h2 id="table-title">Probabilidades por equipo</h2>
+      <p class="sub">Ordenado por posición media final. 1.º–2.º: ascenso directo · 3.º–4.º: acceso directo al play-off · 5.º–8.º: clasificación al play-off · 22.º–24.º: descenso. Las categorías son mutuamente excluyentes.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">#</th><th scope="col" style="text-align:left">Equipo</th><th scope="col">Puntos actuales</th><th scope="col">Puntos esperados</th><th scope="col">Rango P10–P90</th><th scope="col">Posición media</th><th scope="col">Ascenso directo<br>1.º–2.º</th><th scope="col">Play-off directo<br>3.º–4.º</th><th scope="col">Clasificación play-off<br>5.º–8.º</th><th scope="col">Descenso<br>22.º–24.º</th></tr></thead>
+          <tbody><tr><td class='position'>1</td><th scope='row'>West Bromwich Albion</th><td>38</td><td class='strong'>85.0</td><td>77–93</td><td>3.2</td><td>48.9%</td><td>27.0%</td><td>20.8%</td><td>0.0%</td></tr>
+<tr><td class='position'>2</td><th scope='row'>Wolverhampton</th><td>38</td><td class='strong'>84.8</td><td>76–93</td><td>3.2</td><td>48.7%</td><td>26.3%</td><td>21.6%</td><td>0.0%</td></tr>
+<tr><td class='position'>3</td><th scope='row'>Middlesbrough</th><td>36</td><td class='strong'>81.1</td><td>72–90</td><td>4.7</td><td>27.1%</td><td>27.2%</td><td>34.8%</td><td>0.0%</td></tr>
+<tr><td class='position'>4</td><th scope='row'>Stoke City</th><td>38</td><td class='strong'>80.7</td><td>72–89</td><td>4.9</td><td>23.2%</td><td>26.5%</td><td>38.4%</td><td>0.0%</td></tr>
+<tr><td class='position'>5</td><th scope='row'>Southampton</th><td>31</td><td class='strong'>79.5</td><td>71–88</td><td>5.1</td><td>20.8%</td><td>25.9%</td><td>39.8%</td><td>0.0%</td></tr>
+<tr><td class='position'>6</td><th scope='row'>Birmingham City</th><td>32</td><td class='strong'>77.3</td><td>69–86</td><td>6.2</td><td>11.9%</td><td>20.2%</td><td>45.5%</td><td>0.0%</td></tr>
+<tr><td class='position'>7</td><th scope='row'>Swansea City</th><td>33</td><td class='strong'>76.2</td><td>68–85</td><td>6.8</td><td>8.9%</td><td>16.6%</td><td>45.7%</td><td>0.0%</td></tr>
+<tr><td class='position'>8</td><th scope='row'>West Ham United</th><td>28</td><td class='strong'>74.2</td><td>66–83</td><td>7.5</td><td>5.9%</td><td>13.4%</td><td>43.1%</td><td>0.0%</td></tr>
+<tr><td class='position'>9</td><th scope='row'>Queens Park Rangers</th><td>29</td><td class='strong'>70.9</td><td>62–80</td><td>9.2</td><td>2.0%</td><td>5.9%</td><td>32.0%</td><td>0.0%</td></tr>
+<tr><td class='position'>10</td><th scope='row'>Norwich City</th><td>27</td><td class='strong'>69.8</td><td>61–78</td><td>9.6</td><td>1.4%</td><td>5.0%</td><td>28.6%</td><td>0.0%</td></tr>
+<tr><td class='position'>11</td><th scope='row'>Sheffield United</th><td>28</td><td class='strong'>69.1</td><td>61–78</td><td>10.0</td><td>1.0%</td><td>4.0%</td><td>24.2%</td><td>0.0%</td></tr>
+<tr><td class='position'>12</td><th scope='row'>Blackburn Rovers</th><td>28</td><td class='strong'>64.4</td><td>56–73</td><td>12.3</td><td>0.1%</td><td>0.8%</td><td>9.5%</td><td>0.0%</td></tr>
+<tr><td class='position'>13</td><th scope='row'>Wrexham</th><td>26</td><td class='strong'>62.9</td><td>54–72</td><td>12.9</td><td>0.1%</td><td>0.6%</td><td>6.9%</td><td>0.1%</td></tr>
+<tr><td class='position'>14</td><th scope='row'>Portsmouth</th><td>26</td><td class='strong'>62.8</td><td>54–71</td><td>13.0</td><td>0.0%</td><td>0.5%</td><td>6.7%</td><td>0.1%</td></tr>
+<tr><td class='position'>15</td><th scope='row'>Bolton Wanderers</th><td>24</td><td class='strong'>57.3</td><td>49–66</td><td>15.4</td><td>0.0%</td><td>0.1%</td><td>1.2%</td><td>1.4%</td></tr>
+<tr><td class='position'>16</td><th scope='row'>Charlton Athletic</th><td>23</td><td class='strong'>54.6</td><td>46–63</td><td>16.5</td><td>0.0%</td><td>0.0%</td><td>0.5%</td><td>2.7%</td></tr>
+<tr><td class='position'>17</td><th scope='row'>Millwall</th><td>21</td><td class='strong'>54.3</td><td>46–63</td><td>16.6</td><td>0.0%</td><td>0.0%</td><td>0.3%</td><td>3.0%</td></tr>
+<tr><td class='position'>18</td><th scope='row'>Cardiff City</th><td>21</td><td class='strong'>53.8</td><td>45–62</td><td>16.8</td><td>0.0%</td><td>0.0%</td><td>0.4%</td><td>3.8%</td></tr>
+<tr><td class='position'>19</td><th scope='row'>Bristol City</th><td>19</td><td class='strong'>47.5</td><td>40–56</td><td>19.4</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>19.9%</td></tr>
+<tr><td class='position'>20</td><th scope='row'>Burnley</th><td>15</td><td class='strong'>45.2</td><td>37–53</td><td>20.1</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>29.9%</td></tr>
+<tr><td class='position'>21</td><th scope='row'>Preston North End</th><td>14</td><td class='strong'>42.8</td><td>35–51</td><td>20.9</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>45.0%</td></tr>
+<tr><td class='position'>22</td><th scope='row'>Lincoln City</th><td>16</td><td class='strong'>42.0</td><td>34–50</td><td>21.3</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>53.0%</td></tr>
+<tr><td class='position'>23</td><th scope='row'>Watford</th><td>16</td><td class='strong'>41.3</td><td>34–49</td><td>21.5</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>57.5%</td></tr>
+<tr><td class='position'>24</td><th scope='row'>Derby County</th><td>12</td><td class='strong'>36.3</td><td>29–44</td><td>22.9</td><td>0.0%</td><td>0.0%</td><td>0.0%</td><td>83.6%</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="method-title">
+      <h2 id="method-title">Cómo se calcula</h2>
+      <div class="method">
+        <p><strong>Goles:</strong> tasas de ataque y defensa estimadas con GF/GA actuales y suavizadas hacia la media de goles por partido de 6 temporadas históricas (7 temporadas contando la actual).</p>
+        <p><strong>Partidos:</strong> los marcadores futuros se muestrean con distribuciones de Poisson, incorporando una ventaja local moderada. La puntuación actual de la tabla se conserva tal cual, incluidas las deducciones ya aplicadas.</p>
+        <p><strong>Calendario:</strong> se simulan los emparejamientos futuros del calendario oficial disponible. Los resultados ya disputados se contrastan con la tabla actual; no se modelan lesiones, fichajes ni sanciones futuras.</p>
+      </div>
+    </section>
+    <footer>Estimación estadística, no consejo de apuestas ni resultado oficial. Datos: <a href="../data/ranking_2026.csv">clasificación actual</a> y estadísticas de temporadas anteriores.</footer>
+  </main>
+</body>
+</html>
